@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carent - Nowoczesna Wypożyczalnia Samochodów w Twoim Telefonie</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Czcionka Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ikony FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#1e88e5',
+                            darkBlue: '#0d47a1',
+                            green: '#4caf50',
+                            slate: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efekt szklanego panelu (Glassmorphism) */
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Customowy gradient dla tła */
+        .gradient-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(30, 136, 229, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans overflow-x-hidden">
+
+    <!-- Nawigacja główna -->
+    <nav class="sticky top-0 z-50 glass-dark border-b border-slate-800 py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="bg-brand-blue p-2 rounded-xl text-white">
+                <i class="fa-solid fa-car-side text-xl"></i>
+            </div>
+            <span class="text-2xl font-extrabold text-white tracking-tight">Carent<span class="text-emerald-400">.</span></span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+            <a href="#o-nas" class="hover:text-emerald-400 transition-colors">O nas</a>
+            <a href="#flota-prezentacja" class="hover:text-emerald-400 transition-colors">Nasza Flota</a>
+            <a href="#kalkulator" class="hover:text-emerald-400 transition-colors">Kalkulator Cen</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="openDesktopLogin()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-5 rounded-xl text-sm transition-all border border-slate-700">
+                Panel Klienta
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Wyśrodkowany, elegancki układ bez telefonu) -->
+    <header class="relative min-h-[80vh] flex flex-col justify-center items-center pt-20 pb-16 px-6 max-w-7xl mx-auto z-10 text-center">
+        <!-- Tła dekoracyjne z łagodnym blaskiem -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] gradient-glow pointer-events-none"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600 rounded-full blur-[120px] opacity-10 pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500 rounded-full blur-[120px] opacity-5 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto space-y-6 relative z-10">
+            <div class="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-4 py-2 rounded-full text-xs text-emerald-400 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Bez dokumentów, bez kolejek, bez kluczyków!
+            </div>
+            <h1 class="text-4xl md:text-7xl font-extrabold text-white leading-tight tracking-tight">
+                Wynajmij samochód w <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">60 sekund</span> bezpośrednio z aplikacji.
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto">
+                Carent to rewolucja w mobilności miejskiej. Wybierz wymarzone auto, określ czas w prostym kalkulatorze i ciesz się natychmiastową podróżą bez zbędnych formalności papierowych.
+            </p>
+
+            <!-- Przyciski Pobierania aplikacji -->
+            <div class="flex flex-wrap justify-center gap-4 pt-6">
+                <button onclick="simulateDownload('iOS')" class="flex items-center gap-3 bg-slate-850 hover:bg-slate-800 hover:border-slate-600 text-white py-3 px-8 rounded-2xl transition-all border border-slate-750 shadow-lg hover:shadow-blue-500/10">
+                    <i class="fa-brands fa-apple text-3xl"></i>
+                    <div class="text-left">
+                        <p class="text-[10px] text-slate-450 uppercase font-semibold">Pobierz w</p>
+                        <p class="text-sm font-bold">App Store</p>
+                    </div>
+                </button>
+                <button onclick="simulateDownload('Android')" class="flex items-center gap-3 bg-slate-850 hover:bg-slate-800 hover:border-slate-600 text-white py-3 px-8 rounded-2xl transition-all border border-slate-750 shadow-lg hover:shadow-emerald-500/10">
+                    <i class="fa-brands fa-google-play text-2xl"></i>
+                    <div class="text-left">
+                        <p class="text-[10px] text-slate-455 uppercase font-semibold">Pobierz z</p>
+                        <p class="text-sm font-bold">Google Play</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sekcja: Wizualna Prezentacja Flagowych Aut -->
+    <section id="flota-prezentacja" class="py-16 px-6 md:px-12 max-w-7xl mx-auto border-t border-slate-800">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-xs uppercase font-extrabold tracking-wider text-emerald-400 mb-2">Nasza Flota Premium</h2>
+            <p class="text-2xl md:text-4xl font-extrabold text-white">Pojazdy gotowe do drogi</p>
+            <p class="text-slate-400 mt-2 text-sm md:text-base">Wybieraj spośród najnowszych, doskonale wyposażonych modeli dostosowanych do każdej podróży.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Karta 1 -->
+            <div class="bg-slate-850/40 border border-slate-800/80 p-6 rounded-3xl hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/5 transition-all duration-300 group">
+                <div class="overflow-hidden rounded-2xl mb-4 relative bg-slate-900/50 p-4">
+                    <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=80" alt="Toyota Yaris" class="w-full h-40 object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x400/0f172a/1e88e5?text=Toyota+Yaris'">
+                </div>
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">Toyota Yaris Active</h3>
+                    <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Miejski</span>
+                </div>
+                <p class="text-slate-400 text-xs mb-4">Kompaktowy, zwinny i idealny na zatłoczone ulice. Wyposażony w automatyczną skrzynię biegów oraz napęd hybrydowy.</p>
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                    <div>
+                        <p class="text-[10px] text-slate-500 uppercase font-semibold">Cena już od</p>
+                        <p class="text-lg font-extrabold text-white">149 PLN <span class="text-xs text-slate-400 font-normal">/ doba</span></p>
+                    </div>
+                    <a href="#kalkulator" class="bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-xs font-bold py-2 px-4 rounded-xl transition-all">
+                        Oblicz koszt
+                    </a>
+                </div>
+            </div>
+
+            <!-- Karta 2 -->
+            <div class="bg-slate-850/40 border border-slate-800/80 p-6 rounded-3xl hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-500/5 transition-all duration-300 group">
+                <div class="overflow-hidden rounded-2xl mb-4 relative bg-slate-900/50 p-4">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80" alt="Kia Sportage" class="w-full h-40 object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x400/0f172a/1e88e5?text=Kia+Sportage'">
+                </div>
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Kia Sportage L</h3>
+                    <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">SUV</span>
+                </div>
+                <p class="text-slate-400 text-xs mb-4">Przestronny, bezpieczny SUV z panoramicznym dachem i kompletem systemów asystujących kierowcy. Doskonały na rodzinne wypady.</p>
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                    <div>
+                        <p class="text-[10px] text-slate-500 uppercase font-semibold">Cena już od</p>
+                        <p class="text-lg font-extrabold text-white">220 PLN <span class="text-xs text-slate-400 font-normal">/ doba</span></p>
+                    </div>
+                    <a href="#kalkulator" class="bg-slate-800 hover:bg-emerald-600 hover:text-white text-slate-300 text-xs font-bold py-2 px-4 rounded-xl transition-all">
+                        Oblicz koszt
+                    </a>
+                </div>
+            </div>
+
+            <!-- Karta 3 -->
+            <div class="bg-slate-850/40 border border-slate-800/80 p-6 rounded-3xl hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-500/5 transition-all duration-300 group">
+                <div class="overflow-hidden rounded-2xl mb-4 relative bg-slate-900/50 p-4">
+                    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80" alt="Mercedes Sprinter" class="w-full h-40 object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x400/0f172a/1e88e5?text=Mercedes+Sprinter'">
+                </div>
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">Mercedes Sprinter</h3>
+                    <span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Dostawczy</span>
+                </div>
+                <p class="text-slate-400 text-xs mb-4">Niezawodny gigant przeprowadzkowy o ogromnej pojemności ładunkowej. Prosty w prowadzeniu mimo swoich wymiarów.</p>
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                    <div>
+                        <p class="text-[10px] text-slate-500 uppercase font-semibold">Cena już od</p>
+                        <p class="text-lg font-extrabold text-white">210 PLN <span class="text-xs text-slate-400 font-normal">/ doba</span></p>
+                    </div>
+                    <a href="#kalkulator" class="bg-slate-800 hover:bg-purple-600 hover:text-white text-slate-300 text-xs font-bold py-2 px-4 rounded-xl transition-all">
+                        Oblicz koszt
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja: O nas / Dlaczego my -->
+    <section id="o-nas" class="py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-slate-800">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs uppercase font-extrabold tracking-wider text-emerald-400 mb-3">Dlaczego Carent?</h2>
+            <p class="text-3xl md:text-5xl font-extrabold text-white">Ewolucja wynajmu samochodów</p>
+            <p class="text-slate-400 mt-4 text-base md:text-lg">
+                Carent to nie tylko flota pojazdów – to nowatorski ekosystem technologiczny, który zdejmuje z Ciebie ciężar zbędnych formalności. Poznaj nasze filary sukcesu.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-slate-800/50 border border-slate-800 p-8 rounded-3xl hover:border-slate-700 hover:translate-y-[-4px] transition-all duration-300">
+                <div class="bg-blue-500/10 w-14 h-14 rounded-2xl flex items-center justify-center text-blue-400 text-2xl mb-6">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Wygoda Keyless</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Każdy samochód w naszej flocie wyposażony jest w moduł zdalnego otwierania. Wystarczy aktywować wynajem w aplikacji, a drzwi auta otworzą się same. Bez kluczyków, bez stresu.
+                </p>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-800 p-8 rounded-3xl hover:border-slate-700 hover:translate-y-[-4px] transition-all duration-300">
+                <div class="bg-emerald-500/10 w-14 h-14 rounded-2xl flex items-center justify-center text-emerald-400 text-2xl mb-6">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Ekologiczna Zielona Flota</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Stawiamy na nowoczesność i środowisko. Ponad 80% naszych pojazdów miejskich to nowoczesne hybrydy oraz samochody w pełni elektryczne, redukujące ślad węglowy do minimum.
+                </p>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-800 p-8 rounded-3xl hover:border-slate-700 hover:translate-y-[-4px] transition-all duration-300">
+                <div class="bg-amber-500/10 w-14 h-14 rounded-2xl flex items-center justify-center text-amber-400 text-2xl mb-6">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Kompleksowe ubezpieczenie</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Każdy przejazd objęty jest pełną ochroną ubezpieczeniową OC, AC i NNW. Dodatkowo oferujemy warianty bez udziału własnego w szkodzie, chroniąc Twój spokój w 100%.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja: Interaktywny Kalkulator Cen -->
+    <section id="kalkulator" class="py-20 px-6 md:px-12 bg-slate-950 border-t border-b border-slate-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Lewa kolumna: Informacje o cenach -->
+            <div class="lg:col-span-5 space-y-6">
+                <h2 class="text-xs uppercase font-extrabold tracking-wider text-emerald-400">Darmowa wycena online</h2>
+                <h3 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">Zbuduj plan skrojony pod Ciebie</h3>
+                <p class="text-slate-400">
+                    Brak ukrytych kosztów, przejrzyste warunki i darmowa rezygnacja. Skorzystaj z kalkulatora po prawej stronie, aby oszacować koszty wynajmu wybranego typu pojazdu.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-3 items-start">
+                        <i class="fa-regular fa-circle-check text-emerald-400 mt-1"></i>
+                        <p class="text-sm text-slate-300">Ceny zawierają pakiet ubezpieczenia Premium</p>
+                    </div>
+                    <div class="flex gap-3 items-start">
+                        <i class="fa-regular fa-circle-check text-emerald-400 mt-1"></i>
+                        <p class="text-sm text-slate-300">Brak dopłaty za młodych kierowców (od 18 roku życia)</p>
+                    </div>
+                    <div class="flex gap-3 items-start">
+                        <i class="fa-regular fa-circle-check text-emerald-400 mt-1"></i>
+                        <p class="text-sm text-slate-300">Możliwość bezpłatnej zmiany terminu do 2 godzin przed startem</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prawa kolumna: Kalkulator -->
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-xl space-y-6">
+                <h4 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-calculator text-blue-400 mr-2"></i>Kalkulator Rezerwacji</h4>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Typ Auta -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Klasa pojazdu</label>
+                        <select id="calc-car-type" onchange="calculatePrice()" class="w-full bg-slate-850 border border-slate-700 text-white rounded-xl p-3.5 text-sm font-semibold outline-none focus:border-blue-500">
+                            <option value="miejski">Miejskie (np. Toyota Yaris) - od 149 PLN / doba</option>
+                            <option value="suv">SUV (np. Kia Sportage) - od 220 PLN / doba</option>
+                            <option value="kombi">Kombi (np. Skoda Octavia) - od 189 PLN / doba</option>
+                            <option value="dostawczy">Dostawcze (np. Fiat Ducato) - od 210 PLN / doba</option>
+                        </select>
+                    </div>
+
+                    <!-- Ubezpieczenie dodatkowe -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Opcja Ochrony</label>
+                        <select id="calc-insurance" onchange="calculatePrice()" class="w-full bg-slate-850 border border-slate-700 text-white rounded-xl p-3.5 text-sm font-semibold outline-none focus:border-blue-500">
+                            <option value="podstawowe">Ochrona Podstawowa (Ubezpieczenie OC/AC) - 0 PLN</option>
+                            <option value="premium">Ochrona Premium (Brak udziału własnego) - +40 PLN/doba</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Liczba dni -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Okres wynajmu</label>
+                        <span id="calc-days-display" class="text-sm font-extrabold text-emerald-400">3 dni</span>
+                    </div>
+                    <input id="calc-days" type="range" min="1" max="30" value="3" oninput="updateDaysDisplay()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                    <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-bold">
+                        <span>1 Dzień</span>
+                        <span>15 Dni</span>
+                        <span>30 Dni</span>
+                    </div>
+                </div>
+
+                <!-- Wynik -->
+                <div class="bg-slate-850 border border-slate-800 p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase font-bold">Szacowany koszt całkowity</p>
+                        <p id="calc-total-price" class="text-4xl font-extrabold text-white mt-1">447 PLN</p>
+                        <p class="text-[10px] text-slate-500 mt-1">*Kaucja zwrotna wynosi 500 PLN (blokowana na karcie)</p>
+                    </div>
+                    <button onclick="triggerBooking()" class="w-full md:w-auto bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold py-3.5 px-8 rounded-xl text-center text-sm transition-all shadow-lg shadow-emerald-500/10">
+                        Zarezerwuj teraz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANEL LOGOWANIA DESKTOP (Ukryty domyślnie, sterowany JS) -->
+    <div id="desktop-login-modal" class="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center px-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md p-8 rounded-3xl shadow-2xl relative">
+            <button onclick="closeDesktopLogin()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="bg-blue-500/10 w-12 h-12 rounded-2xl flex items-center justify-center text-blue-400 text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-white">Panel Klienta Carent</h3>
+                <p class="text-xs text-slate-400 mt-1">Zaloguj się do swojego wirtualnego profilu klienta</p>
+            </div>
+            <form id="desktop-login-form" class="space-y-4" onsubmit="handleDesktopLogin(event)">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1.5">Adres E-mail</label>
+                    <input type="email" value="klient@carent.pl" required class="w-full bg-slate-850 border border-slate-700 text-white rounded-xl p-3 text-sm outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1.5">Hasło</label>
+                    <input type="password" value="haslo123" required class="w-full bg-slate-850 border border-slate-700 text-white rounded-xl p-3 text-sm outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl text-sm transition-all shadow-lg shadow-blue-500/15">
+                    Zaloguj się
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stopka strony -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-12 px-6 md:px-12 text-slate-500 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-1.5 rounded-lg text-white">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <span class="text-sm font-extrabold text-white tracking-tight">Carent.</span>
+            </div>
+            <p>© 2026 Carent S.A. Wszystkie prawa zastrzeżone. Projekt makiety interaktywnej dla celów demonstracyjnych.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-slate-300">Regulamin</a>
+                <a href="#" class="hover:text-slate-300">Polityka prywatności</a>
+                <a href="#" class="hover:text-slate-300">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Kontener Toast dla dynamicznych powiadomień bez użycia alert() -->
+    <div id="toast-wrapper" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- SYSTEM LOGIKI JAVASCRIPT -->
+    <script>
+        // --- POWIADOMIENIA TOAST ---
+        function triggerToast(message, type = 'info') {
+            const wrapper = document.getElementById('toast-wrapper');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-xl border text-xs font-bold text-white flex items-center gap-3 transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto cursor-pointer`;
+            
+            if (type === 'success') {
+                toast.classList.add('bg-emerald-950', 'border-emerald-800', 'text-emerald-400');
+                toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i> <span>${message}</span>`;
+            } else if (type === 'error') {
+                toast.classList.add('bg-red-950', 'border-red-800', 'text-red-400');
+                toast.innerHTML = `<i class="fa-solid fa-circle-exclamation text-red-400 text-lg"></i> <span>${message}</span>`;
+            } else {
+                toast.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-200');
+                toast.innerHTML = `<i class="fa-solid fa-info text-blue-400 text-lg"></i> <span>${message}</span>`;
+            }
+
+            wrapper.appendChild(toast);
+            
+            // Animacja wejścia
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Automatyczne usuwanie
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+
+            toast.onclick = () => toast.remove();
+        }
+
+        // --- INTERAKCJE LANDING PAGE ---
+        function simulateDownload(platform) {
+            triggerToast(`📲 Symulacja: Rozpoczęto pobieranie aplikacji Carent na system ${platform}!`, 'success');
+        }
+
+        function openDesktopLogin() {
+            document.getElementById('desktop-login-modal').classList.remove('hidden');
+        }
+
+        function closeDesktopLogin() {
+            document.getElementById('desktop-login-modal').classList.add('hidden');
+        }
+
+        function handleDesktopLogin(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            closeDesktopLogin();
+            triggerToast(`🔑 Witamy w wersji desktopowej, ${email}! Rezerwacje wczytane pomyślnie.`, 'success');
+        }
+
+        // --- INICJALIZACJA KALKULATORA CEN ---
+        function updateDaysDisplay() {
+            const days = document.getElementById('calc-days').value;
+            document.getElementById('calc-days-display').innerText = `${days} ${days == 1 ? 'dzień' : 'dni'}`;
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const type = document.getElementById('calc-car-type').value;
+            const insurance = document.getElementById('calc-insurance').value;
+            const days = parseInt(document.getElementById('calc-days').value);
+
+            let baseRate = 149;
+            if (type === 'suv') baseRate = 220;
+            if (type === 'kombi') baseRate = 189;
+            if (type === 'dostawczy') baseRate = 210;
+
+            let insuranceRate = insurance === 'premium' ? 40 : 0;
+            let total = (baseRate + insuranceRate) * days;
+
+            document.getElementById('calc-total-price').innerText = `${total} PLN`;
+        }
+
+        function triggerBooking() {
+            const typeValue = document.getElementById('calc-car-type').value;
+            const days = document.getElementById('calc-days').value;
+            triggerToast(`🎉 Gratulacje! Wysłano wstępne zapytanie rezerwacyjne na pojazd typu "${typeValue.toUpperCase()}" na okres ${days} dni. Sprawdź e-mail!`, 'success');
+        }
+
+        window.onload = function() {
+            calculatePrice();
+        }
+    </script>
+</body>
+</html>
